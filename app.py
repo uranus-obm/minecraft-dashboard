@@ -146,7 +146,11 @@ def api_stop():
 
 @app.post("/api/restart")
 def api_restart():
-    stop_server()
+    was_running = running_pid() is not None
+    if was_running:
+        stop_ok, stop_message = stop_server()
+        if not stop_ok:
+            return jsonify({"ok": False, "message": stop_message}), 400
     ok, message = start_server()
     return jsonify({"ok": ok, "message": message}), (200 if ok else 400)
 
