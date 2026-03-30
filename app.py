@@ -111,6 +111,15 @@ def index():
     )
 
 
+@app.get("/glass")
+def glass():
+    return render_template(
+        "glass.html",
+        server_dir=str(SERVER_DIR),
+        start_command=START_COMMAND,
+    )
+
+
 @app.get("/api/status")
 def api_status():
     pid = running_pid()

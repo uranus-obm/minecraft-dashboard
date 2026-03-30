@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minecraft Dashboard - Glass</title>
+    <link rel="stylesheet" href="/static/glass.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="container">
+      <header class="topbar glass">
+        <h1>Minecraft Server Dashboard</h1>
+        <a class="switch-link" href="/">Classic UI</a>
+      </header>
+
+      <section class="glass card">
+        <h2>Server Info</h2>
+        <p><strong>Directory:</strong> <span id="server-dir">{{ server_dir }}</span></p>
+        <p><strong>Start Command:</strong> <code id="start-command">{{ start_command }}</code></p>
+        <p><strong>Status:</strong> <span id="status-badge" class="badge offline">Offline</span></p>
+        <p><strong>PID:</strong> <span id="server-pid">-</span></p>
+      </section>
+
+      <section class="glass card">
+        <h2>Controls</h2>
+        <div class="buttons">
+          <button id="start-btn">Start</button>
+          <button id="stop-btn">Stop</button>
+          <button id="restart-btn">Restart</button>
+          <button id="refresh-btn">Refresh</button>
+        </div>
+        <p id="message" class="message"></p>
+      </section>
+
+      <section class="glass card">
+        <h2>Recent Logs</h2>
+        <pre id="logs">Loading logs...</pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
